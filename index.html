@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鯖缶 — 「友達がサーバーに入れない」を、もう調べなくていい。</title>
+<meta name="description" content="鯖缶は、入れない原因を自動で特定して直し方まで案内するゲームサーバー管理アプリ。マイクラをはじめ様々なゲームのサーバーをひとつに統合管理。β版を無料公開中。Windows対応。">
+
+<!-- OGP -->
+<meta property="og:title" content="鯖缶 — 「友達がサーバーに入れない」を、もう調べなくていい。">
+<meta property="og:description" content="入れない原因を自動診断して直し方まで案内する、ゲームサーバー管理アプリ。マイクラから順次対応。β版を無料公開中。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saba-can.netlify.app/">
+<meta property="og:image" content="https://saba-can.netlify.app/assets/app-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R4YF5GJ40Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R4YF5GJ40Y');
+</script>
+
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=M+PLUS+1+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- ヒーロー -->
+<header class="hero">
+  <div class="container">
+    <div class="can-badge">
+      <img class="can-logo" src="assets/logo.svg" alt="鯖缶のロゴ" width="88" height="88">
+      <span class="can-name">鯖缶</span>
+    </div>
+
+    <h1 class="hero-title">
+      「友達がサーバーに<br class="sp-only">入れない」を、<br>
+      <em>もう調べなくていい。</em>
+    </h1>
+
+    <p class="hero-sub">
+      鯖缶は、入れない原因を自動で特定して直し方まで案内する、ゲームサーバー管理アプリ。<br>
+      ポート未開放、ファイル破損、バージョン不一致…全部鯖缶が見つけます。<br>
+      マイクラから始めて、いろんなゲームのサーバー管理をひとつに統合していきます。
+    </p>
+
+    <ul class="hero-badges" aria-label="対応状況">
+      <li>β版はマイクラ対応</li>
+      <li>Windows対応</li>
+      <li>基本無料</li>
+      <li>β版 無料公開中</li>
+    </ul>
+
+    <div id="download" class="download-cta">
+      <a class="download-btn" href="https://github.com/Riarumogura/saba-can_release/releases/latest/download/sabacan-setup.exe">無料ダウンロード(Windows版 β)</a>
+      <p class="form-note">ダウンロードした sabacan-setup.exe を実行するだけ。<br>青い警告が出たら「詳細情報」→「実行」で進めてください。</p>
+    </div>
+
+    <div id="register">
+      <form class="signup-form" name="signup" method="POST" data-netlify="true" data-netlify-honeypot="_gotcha" data-signup>
+        <input type="hidden" name="form-name" value="signup">
+        <p class="form-lead">スマホで見ている方へ: ダウンロード案内をメールで受け取れます。</p>
+        <label class="visually-hidden" for="email-hero">メールアドレス</label>
+        <input id="email-hero" type="email" name="email" required
+               placeholder="メールアドレス" autocomplete="email">
+        <label class="checkbox">
+          <input type="checkbox" name="macos_hope" value="yes">
+          macOS版も希望する
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="gotcha" aria-hidden="true">
+        <button type="submit">ダウンロード案内をメールで受け取る</button>
+        <p class="form-note">PCで開けるダウンロードリンクをお送りします。macOS版の希望もこちらから。</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="saba-stripe" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- 痛み共感 -->
+<section class="pain">
+  <div class="container">
+    <h2 class="section-title">こんな夜、ありませんでしたか</h2>
+    <div class="card-grid">
+      <article class="pain-card">
+        <p class="pain-quote">サーバーは起動してるのに、友達だけ入れない。原因はいつも謎</p>
+      </article>
+      <article class="pain-card">
+        <p class="pain-quote">ポート開放？server.properties？調べるほど記事によって書いてあることが違う</p>
+      </article>
+      <article class="pain-card">
+        <p class="pain-quote">せっかくのワールドが破損。バックアップはずっと「今度やろう」のまま</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 解決の見せ場: 診断ライブモック -->
+<section class="solution">
+  <div class="container">
+    <h2 class="section-title">その原因、鯖缶が見つけます</h2>
+    <p class="section-lead">
+      ワンクリック診断で、原因の特定から直し方の案内まで。<br>
+      将来的にはAIがログを読んで自動修復案を提示します。
+    </p>
+
+    <div class="diagnosis-panel" data-diagnosis>
+      <div class="diagnosis-header">
+        <span class="diagnosis-title">診断・トラブル解決</span>
+        <span class="diagnosis-rerun">⟳ 再診断する</span>
+      </div>
+      <ul class="diagnosis-list">
+        <li class="diag-row" data-step><span class="diag-icon ok">✓</span> サーバープロセス <span class="diag-result ok-text">起動中</span></li>
+        <li class="diag-row" data-step><span class="diag-icon ok">✓</span> バージョン <span class="diag-result ok-text">クライアントと一致</span></li>
+        <li class="diag-row" data-step><span class="diag-icon ok">✓</span> ワールドファイル <span class="diag-result ok-text">破損なし</span></li>
+        <li class="diag-row warn" data-step>
+          <span class="diag-icon ng">!</span> ポート25565
+          <span class="diag-result ng-text">外部から到達できません</span>
+        </li>
+        <li class="diag-action" data-step>
+          <span class="fix-button">直し方を見る →</span>
+        </li>
+      </ul>
+    </div>
+    <p class="mock-note">※ 開発中の画面イメージです</p>
+  </div>
+</section>
+
+<!-- アプリ全景 -->
+<section class="appshot">
+  <div class="container">
+    <h2 class="section-title">サーバー管理の全部が、この一缶に</h2>
+    <figure>
+      <img src="assets/app-dashboard.png" width="1673" height="941"
+           alt="鯖缶のダッシュボード画面。サーバーの状態、クイックアクション、診断結果、バックアップ、スクリーンショット付きワールドマップが一画面に表示されている"
+           loading="lazy">
+      <figcaption>ダッシュボードの開発イメージ。起動・設定・診断・バックアップ・思い出まで1画面で。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 主要機能 -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">主要機能</h2>
+    <div class="card-grid">
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">🎮</span>
+        <h3>かんたんサーバー作成</h3>
+        <p>難易度もゲームモードも全部GUI。設定ファイルは触りません。</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">🔍</span>
+        <h3>参加不可の自動診断</h3>
+        <p>ポート・ファイル・バージョンをチェックして直し方を案内。</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">💾</span>
+        <h3>セットで巻き戻すバックアップ</h3>
+        <p>ワールドとプレイヤーデータをリンクして保存。巻き戻しても持ち物が食い違わない。</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">🗺️</span>
+        <h3>思い出スクショマップ</h3>
+        <p>スクリーンショットを撮影場所つきでワールド地図に記録。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 価格 -->
+<section class="pricing">
+  <div class="container">
+    <h2 class="section-title">価格</h2>
+    <p class="pricing-main"><strong>基本無料。</strong></p>
+    <p class="pricing-sub">診断AI・自動バックアップなどの上位機能は有料プランを予定(価格はβ期間中に発表)。</p>
+  </div>
+</section>
+
+<!-- ロードマップ -->
+<section class="roadmap">
+  <div class="container">
+    <h2 class="section-title">ロードマップ</h2>
+    <ol class="roadmap-list">
+      <li><span class="roadmap-tag now">いまここ</span>β版 — マイクラJava版 / Windows</li>
+      <li>マイクラ統合版対応</li>
+      <li>ARK対応</li>
+      <li>macOS対応(要望次第)</li>
+      <li>チャットアプリ連携</li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <h2 class="section-title">よくある質問</h2>
+    <dl class="faq-list">
+      <div class="faq-item">
+        <dt>無料で使えますか？</dt>
+        <dd>はい。サーバーの作成・管理・診断などの基本機能は無料で使えます。一部の上位機能のみ有料プランを予定しています。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>対応バージョンは？</dt>
+        <dd>マインクラフト Java版の最新バージョンを中心に対応予定です。詳細はβ版の案内でお知らせします。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>統合版(スマホ・Switchで遊ぶ版)には対応しますか？</dt>
+        <dd>対応予定です。まずはJava版からスタートし、その次に統合版サーバーへ対応します。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>macOSには対応しますか？</dt>
+        <dd>まずはWindows版から提供します。登録フォームの「macOS版も希望する」が多ければ、macOS版の開発を優先します。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>β版はいつ使えますか？</dt>
+        <dd>公開中です。ページ上部の「無料ダウンロード」ボタンからすぐに使えます。</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- 最終CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2 class="section-title">今夜の「入れない」を、最後にしよう。</h2>
+    <div class="download-cta">
+      <a class="download-btn" href="https://github.com/Riarumogura/saba-can_release/releases/latest/download/sabacan-setup.exe">無料ダウンロード(Windows版 β)</a>
+      <p class="form-note">インストールは実行するだけ。自動アップデートで常に最新版になります。</p>
+    </div>
+    <form class="signup-form" name="signup" method="POST" data-netlify="true" data-netlify-honeypot="_gotcha" data-signup>
+      <input type="hidden" name="form-name" value="signup">
+      <p class="form-lead">スマホの方・macOS版を待つ方はこちら:</p>
+      <label class="visually-hidden" for="email-final">メールアドレス</label>
+      <input id="email-final" type="email" name="email" required
+             placeholder="メールアドレス" autocomplete="email">
+      <label class="checkbox">
+        <input type="checkbox" name="macos_hope" value="yes">
+        macOS版も希望する
+      </label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="gotcha" aria-hidden="true">
+      <button type="submit">ダウンロード案内をメールで受け取る</button>
+      <p class="form-note">PCで開けるダウンロードリンクをお送りします。</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 鯖缶</p>
+  </div>
+</footer>
+
+<!-- モバイル追従CTA -->
+<div class="sticky-cta" data-sticky-cta hidden>
+  <a href="#download">β版を無料ダウンロード</a>
+</div>
+
+<noscript>
+  <style>.sticky-cta{display:none}</style>
+</noscript>
+
+<script src="main.js?v=3"></script>
+</body>
+</html>

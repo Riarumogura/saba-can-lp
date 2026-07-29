@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 484 484">
+  <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #16326a;
+      }
+
+      .st1 {
+        stroke: #fff;
+        stroke-opacity: .14;
+        stroke-width: 4px;
+      }
+
+      .st1, .st2, .st3 {
+        fill: none;
+      }
+
+      .st2 {
+        stroke: #c3d2e4;
+        stroke-linejoin: round;
+      }
+
+      .st2, .st3 {
+        stroke-width: 7px;
+      }
+
+      .st4 {
+        fill: url(#_名称未設定グラデーション_5);
+      }
+
+      .st5 {
+        fill: url(#_名称未設定グラデーション_4);
+      }
+
+      .st6 {
+        fill: url(#_名称未設定グラデーション_2);
+      }
+
+      .st7 {
+        fill: #fff;
+      }
+
+      .st8 {
+        fill: #0c1f45;
+        isolation: isolate;
+        opacity: .28;
+      }
+
+      .st3 {
+        stroke: #b7c8dd;
+        stroke-linecap: round;
+      }
+
+      .st9 {
+        fill: #d7e2ef;
+      }
+
+      .st10 {
+        fill: url(#_名称未設定グラデーション);
+      }
+
+      .st11 {
+        fill: url(#_名称未設定グラデーション_14);
+      }
+    </style>
+    <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="-14" y1="498" x2="-13" y2="497" gradientTransform="translate(6722 239042) scale(480 -480)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b9be0"/>
+      <stop offset=".38" stop-color="#2f6fc4"/>
+      <stop offset=".72" stop-color="#1c4a93"/>
+      <stop offset="1" stop-color="#122c5e"/>
+    </linearGradient>
+    <radialGradient id="_名称未設定グラデーション_2" data-name="名称未設定グラデーション 2" cx="-13.7" cy="497.76" fx="-13.7" fy="497.76" r=".8" gradientTransform="translate(6722 239042) scale(480 -480)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fc0f2" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#8fc0f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="_名称未設定グラデーション_14" data-name="名称未設定グラデーション 14" x1="-14.11" y1="497.5" x2="-12.89" y2="497.5" gradientTransform="translate(4454 96776) scale(312 -194)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".71" stop-color="#f4f7fb"/>
+      <stop offset="1" stop-color="#dfe7f0"/>
+    </linearGradient>
+    <linearGradient id="_名称未設定グラデーション_4" data-name="名称未設定グラデーション 4" x1="-13.5" y1="498.3" x2="-13.5" y2="497.11" gradientTransform="translate(4454 55882) scale(312 -112)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e6edf5"/>
+    </linearGradient>
+    <linearGradient id="_名称未設定グラデーション_5" data-name="名称未設定グラデーション 5" x1="-14.04" y1="498.17" x2="-12.8" y2="496.93" gradientTransform="translate(3162 43232.7038) scale(216 -86.3351)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b5aa6"/>
+      <stop offset="1" stop-color="#16326a"/>
+    </linearGradient>
+  </defs>
+  <g id="background">
+    <rect class="st10" x="2" y="2" width="480" height="480" rx="120" ry="120"/>
+    <rect class="st6" x="2" y="2" width="480" height="480" rx="120" ry="120"/>
+    <rect class="st1" x="2" y="2" width="480" height="480" rx="120" ry="120"/>
+  </g>
+  <g>
+    <ellipse id="ground-shadow" class="st8" cx="242.19" cy="361.81" rx="181.14" ry="50.19"/>
+    <path id="can-body" class="st11" d="M50.34,144.1v169.85c0,41.47,63.82,62.2,191.47,62.2s191.47-20.73,191.47-62.2v-169.85c0,38.28-63.82,57.41-191.47,57.41s-191.47-19.14-191.47-57.41Z"/>
+    <ellipse id="lid" class="st5" cx="242.19" cy="138.99" rx="191.47" ry="66.98"/>
+    <ellipse id="lid-rim" class="st2" cx="242.19" cy="138.99" rx="157.1" ry="50.24"/>
+    <ellipse id="pull-tab" class="st3" cx="296.2" cy="117.45" rx="41.73" ry="21.53"/>
+    <ellipse id="pull-tab-hole" class="st9" cx="286.38" cy="119.85" rx="14.73" ry="8.37"/>
+    <path id="fish-body" class="st4" d="M114.54,281.33c12.27-34.69,63.82-53.83,122.74-51.43,51.55,2.39,85.92,20.33,95.74,38.28,16.37-7.97,51.42-42.92,46.64-26.32-10.71,37.2-10.55,37.04,0,78.95,4.22,16.75-30.28-18.34-46.64-26.32-9.82,17.94-44.19,35.88-95.74,38.28-58.91,2.39-110.46-16.75-122.74-51.43Z"/>
+    <ellipse id="fish-eye-white" class="st7" cx="161.18" cy="275.35" rx="11.05" ry="10.77"/>
+    <ellipse id="fish-eye-pupil" class="st0" cx="161.18" cy="275.35" rx="4.91" ry="4.78"/>
+  </g>
+</svg>
