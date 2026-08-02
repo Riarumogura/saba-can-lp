@@ -11,7 +11,7 @@ function getUtmParams() {
   };
 }
 
-/* ---------- フォーム送信(Netlify Forms AJAX) ---------- */
+/* ---------- フォーム送信(Formspree AJAX) ---------- */
 
 document.querySelectorAll("[data-signup]").forEach((form) => {
   form.addEventListener("submit", async (e) => {
@@ -30,10 +30,10 @@ document.querySelectorAll("[data-signup]").forEach((form) => {
     Object.entries(getUtmParams()).forEach(([key, value]) => data.append(key, value));
 
     try {
-      const res = await fetch("/", {
+      const res = await fetch("https://formspree.io/f/mlgykllq", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString(),
+        headers: { Accept: "application/json" },
+        body: data,
       });
 
       if (res.ok) {
@@ -52,7 +52,7 @@ document.querySelectorAll("[data-signup]").forEach((form) => {
       status.textContent = "通信エラーが発生しました。電波の良い場所でもう一度お試しください。";
     } finally {
       button.disabled = false;
-      button.textContent = "β版の先行案内を受け取る";
+      button.textContent = "ダウンロード案内をメールで受け取る";
     }
   });
 });
