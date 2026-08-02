@@ -11,7 +11,7 @@ function getUtmParams() {
   };
 }
 
-/* ---------- フォーム送信(Formspree AJAX) ---------- */
+/* ---------- フォーム送信(自前API=Pages Functions→Brevo) ---------- */
 
 document.querySelectorAll("[data-signup]").forEach((form) => {
   form.addEventListener("submit", async (e) => {
@@ -30,7 +30,7 @@ document.querySelectorAll("[data-signup]").forEach((form) => {
     Object.entries(getUtmParams()).forEach(([key, value]) => data.append(key, value));
 
     try {
-      const res = await fetch("https://formspree.io/f/mlgykllq", {
+      const res = await fetch("/api/signup", {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
