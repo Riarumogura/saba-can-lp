@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鯖缶 — 「友達がサーバーに入れない」を、もう調べなくていい。</title>
-<meta name="description" content="鯖缶は、入れない原因を自動で特定して直し方まで案内するゲームサーバー管理アプリ。マイクラをはじめ様々なゲームのサーバーをひとつに統合管理。β版を無料公開中。Windows対応。">
+<meta name="description" content="鯖缶は、サーバーづくりから友達の参加までをまとめて引き受けるゲームサーバー管理アプリ。GUIでかんたん作成、参加できない原因の自動診断、ポート開放の自動化まで。マイクラJava版・Windows対応。β版を無料公開中。">
 
 <!-- OGP -->
 <meta property="og:title" content="鯖缶 — 「友達がサーバーに入れない」を、もう調べなくていい。">
-<meta property="og:description" content="入れない原因を自動診断して直し方まで案内する、ゲームサーバー管理アプリ。マイクラから順次対応。β版を無料公開中。">
+<meta property="og:description" content="サーバーづくりから友達の参加まで。かんたん作成・参加できない原因の自動診断・ポート開放の自動化を1つに。マイクラJava版/Windows対応。β版を無料公開中。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saba-can-lp.pages.dev/">
 <meta property="og:image" content="https://saba-can-lp.pages.dev/assets/app-dashboard.png">
@@ -52,10 +52,10 @@
     </p>
 
     <ul class="hero-badges" aria-label="対応状況">
-      <li>β版はマイクラ対応</li>
+      <li>マイクラ Java版対応</li>
       <li>Windows対応</li>
       <li>基本無料</li>
-      <li>β版 無料公開中</li>
+      <li>β版 公開中</li>
     </ul>
 
     <div id="download" class="download-cta">
@@ -89,30 +89,69 @@
 <section class="pain">
   <div class="container">
     <h2 class="section-title">こんな夜、ありませんでしたか</h2>
-    <div class="card-grid">
+    <div class="pain-grid">
       <article class="pain-card">
-        <p class="pain-quote">サーバーは起動してるのに、友達だけ入れない。原因はいつも謎</p>
+        <p class="pain-quote">ゲームサーバーを立ててみたいけど、何から始めればいいか分からない…</p>
       </article>
       <article class="pain-card">
-        <p class="pain-quote">ポート開放？server.properties？調べるほど記事によって書いてあることが違う</p>
+        <p class="pain-quote">サーバーは起動しているはずなのに、友達だけは入れない…</p>
       </article>
       <article class="pain-card">
-        <p class="pain-quote">せっかくのワールドが破損。バックアップはずっと「今度やろう」のまま</p>
+        <p class="pain-quote">ポート開放ってなに？難しくて、やり方が分からない…</p>
       </article>
+    </div>
+    <p class="pain-bridge">これら鯖缶が、<strong>全て解決します！</strong></p>
+  </div>
+</section>
+
+<!-- STEP1: サーバー作成 -->
+<section class="step step-white">
+  <div class="container">
+    <p class="sec-eyebrow">悩み① サーバーの立て方が分からない</p>
+
+    <h2 class="section-title">ボタンひとつであなただけのサーバーを</h2>
+    <p class="section-lead">
+      名前をつけて、バージョンを選ぶだけ。<br>
+      必要なファイルの用意も、設定ファイルの中身も鯖缶が引き受けます。
+    </p>
+
+    <div class="app-mock" role="img" aria-label="鯖缶の「新しいサーバーを作る」画面イメージ。サーバー名・バージョン・難易度・ゲームモード・最大人数を選んで作成します。">
+      <div class="app-mock-header" aria-hidden="true">
+        <span class="app-mock-title">新しいサーバーを作る</span>
+      </div>
+      <div class="app-mock-body">
+        <div class="mock-field"><span class="mock-label">サーバー名</span><span class="mock-input">みんなのマイクラ</span></div>
+        <div class="mock-field"><span class="mock-label">バージョン</span><span class="mock-input is-select">1.21.4</span></div>
+        <div class="mock-field"><span class="mock-label">難易度</span><span class="mock-input is-select">ノーマル</span></div>
+        <div class="mock-field"><span class="mock-label">ゲームモード</span><span class="mock-input is-select">サバイバル</span></div>
+        <div class="mock-field"><span class="mock-label">最大人数</span><span class="mock-input">10</span></div>
+        <div class="mock-actions"><span class="mock-btn">この内容で作成</span></div>
+      </div>
+    </div>
+    <p class="mock-note">※ 開発中の画面イメージです</p>
+
+    <div class="step-sub">
+      <p class="step-sub-title">すでにサーバーを持っている方へ</p>
+      <p class="step-sub-body">
+        フォルダを選ぶだけで、いま動かしているサーバーをそのまま取り込めます。
+        ワールドも設定も作り直す必要はありません。<strong>鯖缶の一覧から外しても、フォルダは消えません。</strong>
+      </p>
     </div>
   </div>
 </section>
 
-<!-- 解決の見せ場: 診断ライブモック -->
-<section class="solution">
+<!-- STEP2: 診断 -->
+<section class="step step-tint">
   <div class="container">
+    <p class="sec-eyebrow">悩み② 友達だけ入れない</p>
+
     <h2 class="section-title">その原因、鯖缶が見つけます</h2>
     <p class="section-lead">
       ワンクリック診断で、原因の特定から直し方の案内まで。<br>
-      将来的にはAIがログを読んで自動修復案を提示します。
+      ポート・ファイル・バージョンなど、つまずきやすいところをまとめて調べます。
     </p>
 
-    <div class="diagnosis-panel" data-diagnosis>
+    <div class="diagnosis-panel" data-diagnosis role="img" aria-label="鯖缶の診断画面イメージ。サーバープロセス・バージョン・ワールドファイルは正常、ポート25565だけが外部から到達できないと表示されている。">
       <div class="diagnosis-header">
         <span class="diagnosis-title">診断・トラブル解決</span>
         <span class="diagnosis-rerun">⟳ 再診断する</span>
@@ -134,6 +173,94 @@
   </div>
 </section>
 
+<!-- STEP3: 自動ポート開放 -->
+<section class="step step-white">
+  <div class="container">
+    <p class="sec-eyebrow">悩み③ ポート開放が分からない</p>
+
+    <h2 class="section-title">その作業、鯖缶が代わりにやります</h2>
+    <p class="section-lead">
+      診断で「ポートが開いていません」と出たら、ボタンをひとつ押すだけ。<br>
+      鯖缶がポート開放を行います。設定画面を開く必要はありません。
+    </p>
+
+    <div class="app-mock" role="img" aria-label="鯖缶の診断画面イメージ。ポート25565が外部から到達できないと表示され、「自動でポート開放を試す」ボタンで開放に成功した状態。">
+      <div class="app-mock-header" aria-hidden="true">
+        <span class="app-mock-title">診断・トラブル解決</span>
+      </div>
+      <div class="app-mock-body">
+        <div class="mock-row is-ng">
+          <span class="mock-badge ng">!</span>
+          <span class="mock-row-label">ポート25565</span>
+          <span class="mock-row-result">外部から到達できません</span>
+        </div>
+        <div class="mock-actions is-stack">
+          <span class="mock-btn">自動でポート開放を試す</span>
+          <span class="mock-result-ok">✓ ポート25565を開放しました</span>
+        </div>
+      </div>
+    </div>
+    <p class="mock-note">※ 開発中の画面イメージです</p>
+
+    <div class="step-note">
+      <p class="step-note-title">ただし、自動で開けられないこともあります</p>
+      <p>
+        ルーターがこの仕組み(UPnP)に対応していない、または無効になっている場合です。<br>
+        そのときは<strong>手動での開放手順を、お使いの環境に合わせて案内します</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ポート開放不要(リレー) -->
+<section class="relay">
+  <div class="container">
+    <p class="sec-eyebrow">開発中の機能</p>
+    <h2 class="section-title">「ポート開放」でつまずいた方も、<br class="sp-only">ちょっと待って！</h2>
+    <p class="section-lead">
+      この機能が入れば、<strong>サーバーを作るところから友達と遊びはじめるまで、<br>
+      すべて鯖缶ひとつで完結します。</strong><br>
+      ルーターの設定画面を開くことも、友達に何かを入れてもらうことも、もうありません。
+    </p>
+
+    <div class="relay-panel">
+      <p class="relay-panel-title">こんなところで、あきらめていませんか？</p>
+      <ul class="relay-blockers">
+        <li>そもそも「ポート開放」が何のことか分からない</li>
+        <li>ルーターの設定画面を開いてみたけど、意味が分からず閉じた</li>
+        <li>「UPnP」を探したのに、どこにも見つからなかった</li>
+        <li>手順どおりに設定したのに、なぜかポートが開かない</li>
+      </ul>
+      <p class="relay-turn">その全部、<strong>まるごと飛ばせます。</strong></p>
+    </div>
+
+    <p class="relay-steps-title">作るところから、遊ぶところまで</p>
+    <ol class="relay-steps">
+      <li>
+        <span class="relay-step-num">1</span>
+        <span class="relay-step-title">サーバーを作る</span>
+        <span class="relay-step-desc">遊びたいバージョンを選んでボタンを押すだけ。ファイルの用意も設定も鯖缶がやります。</span>
+      </li>
+      <li>
+        <span class="relay-step-num">2</span>
+        <span class="relay-step-title">アドレスを友達に送る</span>
+        <span class="relay-step-desc">コピーして貼るだけ。ルーターは触りません。友達に入れてもらうソフトもありません。</span>
+      </li>
+      <li>
+        <span class="relay-step-num">3</span>
+        <span class="relay-step-title">あとは遊ぶだけ</span>
+        <span class="relay-step-desc">友達はもらったアドレスを入力するだけ。今夜からいっしょに遊べます。</span>
+      </li>
+    </ol>
+
+    <p class="relay-note">
+      <strong>この機能は開発中です。</strong>提供開始の時期は未定です。
+      公開時は<strong>β期間中の試験機能</strong>としてお試しいただけますが、
+      製品版では<strong>有料プランの機能になる可能性</strong>があります。
+    </p>
+  </div>
+</section>
+
 <!-- アプリ全景 -->
 <section class="appshot">
   <div class="container">
@@ -152,25 +279,71 @@
   <div class="container">
     <h2 class="section-title">主要機能</h2>
     <div class="card-grid">
-      <article class="feature-card">
-        <span class="feature-icon" aria-hidden="true">🎮</span>
+      <article class="feature-card fc-create">
+        <span class="feature-figure" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="10" width="32" height="11" rx="3.5"/>
+            <rect x="8" y="27" width="32" height="11" rx="3.5"/>
+            <circle cx="14.5" cy="15.5" r="1.8" fill="currentColor" stroke="none"/>
+            <circle cx="14.5" cy="32.5" r="1.8" fill="currentColor" stroke="none"/>
+            <path d="M21 15.5h13M21 32.5h13"/>
+          </svg>
+        </span>
         <h3>かんたんサーバー作成</h3>
         <p>難易度もゲームモードも全部GUI。設定ファイルは触りません。</p>
       </article>
-      <article class="feature-card">
-        <span class="feature-icon" aria-hidden="true">🔍</span>
+      <article class="feature-card fc-diagnose">
+        <span class="feature-figure" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="21" cy="21" r="12.5"/>
+            <path d="M30.5 30.5L39 39"/>
+            <path d="M14 21h3.2l2.3-4.6L23 26l2.2-5h4.8"/>
+          </svg>
+        </span>
         <h3>参加不可の自動診断</h3>
         <p>ポート・ファイル・バージョンをチェックして直し方を案内。</p>
       </article>
-      <article class="feature-card">
-        <span class="feature-icon" aria-hidden="true">💾</span>
-        <h3>セットで巻き戻すバックアップ</h3>
+      <article class="feature-card fc-backup">
+        <span class="feature-figure" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 24a14 14 0 1 0 4.3-10.1"/>
+            <path d="M9.5 11.5v8h8"/>
+            <path d="M24 17.5V25l5.5 3.2"/>
+          </svg>
+        </span>
+        <h3>セットで巻き戻すバックアップ <span class="feature-badge">開発中</span></h3>
         <p>ワールドとプレイヤーデータをリンクして保存。巻き戻しても持ち物が食い違わない。</p>
       </article>
-      <article class="feature-card">
-        <span class="feature-icon" aria-hidden="true">🗺️</span>
-        <h3>思い出スクショマップ</h3>
+      <article class="feature-card fc-map">
+        <span class="feature-figure" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14.5l10-4.5v27L9 41.5z"/>
+            <path d="M19 10l10 4.5v27L19 37z"/>
+            <path d="M29 14.5l10-4.5v27l-10 4.5z"/>
+            <path d="M24 27c0 0 5-4.6 5-8.1a5 5 0 0 0-10 0c0 3.5 5 8.1 5 8.1z"
+                  fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <h3>思い出スクショマップ <span class="feature-badge">開発中</span></h3>
         <p>スクリーンショットを撮影場所つきでワールド地図に記録。</p>
+      </article>
+      <article class="feature-card fc-relay">
+        <span class="feature-figure" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="22" cy="22" r="13"/>
+            <path d="M9 22h26"/>
+            <path d="M22 9c3.4 3.9 5.1 8.3 5.1 13S25.4 31.1 22 35c-3.4-3.9-5.1-8.3-5.1-13S18.6 12.9 22 9z"/>
+            <circle cx="37" cy="37" r="7.5" fill="currentColor" stroke="none"/>
+            <path d="M33.6 37l2.4 2.4 4.4-4.6" stroke="#fff" stroke-width="2.3"/>
+          </svg>
+        </span>
+        <h3>ポート開放なしで公開 <span class="feature-badge">開発中</span></h3>
+        <p>ルーター設定を触らずに友達を招待。友達側の導入も不要です。公開時はβ期間中の試験機能としてお試しいただけます。</p>
       </article>
     </div>
   </div>
@@ -181,7 +354,8 @@
   <div class="container">
     <h2 class="section-title">価格</h2>
     <p class="pricing-main"><strong>基本無料。</strong></p>
-    <p class="pricing-sub">診断AI・自動バックアップなどの上位機能は有料プランを予定(価格はβ期間中に発表)。</p>
+    <p class="pricing-sub">自動バックアップなどの上位機能は有料プランを予定(価格はβ期間中に発表)。</p>
+    <p class="pricing-sub pricing-note">開発中の「ポート開放なしで公開」は、公開時はβ期間中の試験機能としてお試しいただけますが、製品版では有料プランの機能になる可能性があります。</p>
   </div>
 </section>
 
@@ -191,6 +365,7 @@
     <h2 class="section-title">ロードマップ</h2>
     <ol class="roadmap-list">
       <li><span class="roadmap-tag now">いまここ</span>β版 — マイクラJava版 / Windows</li>
+      <li>ポート開放なしで公開できる機能(β期間中の試験機能として提供予定)</li>
       <li>マイクラ統合版対応</li>
       <li>ARK対応</li>
       <li>macOS対応(要望次第)</li>
@@ -211,6 +386,10 @@
       <div class="faq-item">
         <dt>対応バージョンは？</dt>
         <dd>マインクラフト Java版の最新バージョンを中心に対応予定です。詳細はβ版の案内でお知らせします。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>ルーターがポート開放に対応していません。使えますか？</dt>
+        <dd>対応ルーターであれば鯖缶が自動で開放します。対応していない場合は、いまは手動での開放手順をご案内しています。加えて、<strong>ポート開放そのものを不要にする機能</strong>を開発中です(提供開始の時期は未定)。公開時はβ期間中の試験機能としてお試しいただけますが、製品版では有料プランの機能になる可能性があります。</dd>
       </div>
       <div class="faq-item">
         <dt>統合版(スマホ・Switchで遊ぶ版)には対応しますか？</dt>

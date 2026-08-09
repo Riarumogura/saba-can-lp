@@ -235,33 +235,231 @@ section { padding: 64px 0; }
   opacity: 0;
 }
 
-/* ---------- 痛み共感 ---------- */
+/* ---------- 痛み共感(吹き出し) ---------- */
 
 .pain { background: var(--silver-light); }
 
-.card-grid {
+.pain-grid {
   display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 600px) {
-  .pain .card-grid { grid-template-columns: repeat(3, 1fr); }
-  .features .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.pain-card {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 24px 20px;
-  border: 1px solid var(--silver);
+  max-width: 700px;
+  margin: 0 auto;
+  gap: 26px;
 }
 
 .pain-quote {
-  font-size: 0.95rem;
+  position: relative;
+  padding: 20px 24px;
+  background: var(--white);
+  border: 1px solid var(--silver);
+  border-radius: 18px;
+  font-size: 0.97rem;
+  line-height: 1.85;
 }
 
-.pain-quote::before { content: "「"; color: var(--blue); font-weight: 700; }
-.pain-quote::after { content: "」"; color: var(--blue); font-weight: 700; }
+/* 吹き出しの尾(左下・下向き) */
+.pain-quote::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-right: 1px solid var(--silver);
+  border-bottom: 1px solid var(--silver);
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg);
+}
+
+.pain-bridge {
+  max-width: 700px;
+  margin: 36px auto 0;
+  text-align: center;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--navy);
+}
+
+.pain-bridge strong {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  color: var(--red);
+}
+
+/* ---------- ステップ共通 ---------- */
+
+.step-white { background: var(--white); }
+.step-tint  { background: var(--silver-light); }
+
+/* 補足カード(既存サーバーの取り込み) */
+.step-sub {
+  max-width: 620px;
+  margin: 32px auto 0;
+  padding: 22px 24px;
+  background: var(--silver-light);
+  border: 1px solid var(--silver);
+  border-radius: 16px;
+}
+
+.step-white .step-sub { background: var(--silver-light); }
+.step-tint  .step-sub { background: var(--white); }
+
+.step-sub-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 9px;
+}
+
+.step-sub-body {
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+/* 注意書き(自動開放できない場合) */
+.step-note {
+  max-width: 620px;
+  margin: 30px auto 0;
+  padding: 18px 20px;
+  border-left: 4px solid var(--red);
+  border-radius: 0 10px 10px 0;
+  background: var(--silver-light);
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+.step-white .step-note { background: var(--silver-light); }
+.step-tint  .step-note { background: var(--white); }
+
+.step-note-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 420px) {
+  .pain-grid { gap: 22px; }
+  .pain-quote { padding: 17px 19px; font-size: 0.93rem; }
+  .pain-quote::after { left: 24px; }
+}
+
+/* ---------- アプリ画面モック(共通) ---------- */
+
+.app-mock {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--navy);
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  box-shadow: 0 12px 32px rgba(19, 41, 61, 0.25);
+}
+
+.app-mock-header {
+  padding: 14px 20px;
+  background: #0D1F30;
+  color: var(--silver);
+  font-size: 0.85rem;
+}
+
+.app-mock-body { padding: 18px 20px 22px; }
+
+.mock-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.mock-label {
+  flex-shrink: 0;
+  width: 6.5em;
+  color: var(--silver);
+  font-size: 0.8rem;
+}
+
+.mock-input {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(220, 228, 234, 0.25);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 0.82rem;
+}
+
+.mock-input.is-select::after {
+  content: "▾";
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--silver);
+  font-size: 0.7rem;
+}
+
+.mock-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  color: var(--silver);
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(220, 228, 234, 0.12);
+}
+
+.mock-row-result { margin-left: auto; }
+.mock-row.is-ng .mock-row-result { color: #FF9A8B; font-weight: 700; }
+
+.mock-badge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mock-badge.ng { background: var(--red); }
+
+.mock-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.mock-actions.is-stack {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mock-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.mock-result-ok {
+  color: #7FD8A4;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .mock-label { width: 6.4em; font-size: 0.72rem; }
+  .mock-input { font-size: 0.78rem; }
+}
 
 /* ---------- 診断ライブモック ---------- */
 
@@ -385,14 +583,78 @@ section { padding: 64px 0; }
 
 /* ---------- 主要機能 ---------- */
 
-.feature-card {
-  background: var(--white);
-  border: 1px solid var(--silver);
-  border-radius: 14px;
-  padding: 24px 20px;
+.features .container { max-width: 900px; }
+
+.card-grid {
+  display: grid;
+  gap: 16px;
 }
 
-.feature-icon { font-size: 1.6rem; }
+@media (min-width: 600px) {
+  .features .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+.feature-card {
+  --accent: var(--blue);
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 26px 22px;
+  border: 1px solid var(--silver);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(19, 41, 61, 0.10);
+}
+
+.feature-card:hover::before { transform: scaleX(1); }
+
+.fc-create   { --accent: #2D6FA3; }
+.fc-diagnose { --accent: #D9432F; }
+.fc-backup   { --accent: #2FA05A; }
+.fc-map      { --accent: #B5822C; }
+.fc-relay    { --accent: #13293D; }
+
+.feature-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--silver-light);
+  background: color-mix(in srgb, var(--accent) 11%, #fff);
+  color: var(--accent);
+}
+
+.feature-figure svg {
+  width: 34px;
+  height: 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .feature-card::before { transition: none; }
+  .feature-card:hover { transform: none; }
+}
 
 .feature-card h3 {
   font-size: 1.05rem;
@@ -401,6 +663,176 @@ section { padding: 64px 0; }
 }
 
 .feature-card p { font-size: 0.9rem; }
+
+/* ---------- ポート開放不要(リレー) ---------- */
+
+.relay { border-top: 1px solid var(--silver); }
+
+.sec-eyebrow {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 5px 17px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sec-eyebrow.is-plan { background: var(--navy); }
+
+.relay-panel {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 26px 24px 22px;
+  background: var(--silver-light);
+  border: 1px solid var(--silver);
+  border-radius: 16px;
+}
+
+.relay-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.relay-blockers {
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.relay-blockers li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.relay-blockers li::before {
+  content: "\2715";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.relay-turn {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--silver);
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+.relay-turn strong {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--red);
+}
+
+.relay-steps-title {
+  margin: 34px auto 18px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.relay-steps {
+  list-style: none;
+  counter-reset: relaystep;
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.relay-steps li {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--silver);
+  border-radius: 16px;
+  padding: 30px 20px 22px;
+  text-align: center;
+}
+
+.relay-step-num {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 5px var(--white);
+}
+
+.relay-step-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.relay-step-desc {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: #4A5D6E;
+}
+
+@media (min-width: 760px) {
+  .relay-steps { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+.relay-note {
+  max-width: 620px;
+  margin: 30px auto 0;
+  padding: 16px 18px;
+  border-left: 4px solid var(--red);
+  border-radius: 0 10px 10px 0;
+  background: var(--silver-light);
+  font-size: 0.85rem;
+  line-height: 1.85;
+}
+
+.feature-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.pricing-note { margin-top: 12px; opacity: 0.85; }
 
 /* ---------- 価格 ---------- */
 
